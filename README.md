@@ -1,43 +1,306 @@
-# Our Memory Museum
+# 🎂 Our Memory Museum – Personalized 3D Birthday Experience
 
-A first-person birthday gallery built with React, Vite, React Three Fiber, Three.js, Drei, Rapier and GSAP. All architecture is generated in code.
+A personalized, interactive 3D birthday surprise gallery where memories come to life.
 
-## Run
+**Our Memory Museum** is a first-person 3D birthday experience designed to create a unique and memorable surprise for someone special. Instead of presenting birthday photographs in a traditional gallery, the project transforms personal memories into an immersive virtual museum that visitors can explore.
 
-```sh
+Visitors can walk through a beautifully designed 3D environment, discover framed photographs, experience birthday music, and enjoy a personalized cinematic presentation at the end of the journey.
+
+The entire environment, including its architecture, gallery layout, lighting, decorations, and interactions, is generated programmatically using Three.js and React Three Fiber.
+
+---
+
+## ✨ Features
+
+### 🏛️ Immersive 3D Museum
+- Fully interactive first-person 3D environment.
+- Custom-designed museum architecture generated through code.
+- Elegant interior featuring marble-inspired materials, gold frames, and decorative lighting.
+- Multiple gallery sections connected through corridors.
+- Realistic movement and collision detection.
+
+### 📸 Personalized Memory Gallery
+- Display personal photographs inside elegant gold-framed picture frames.
+- Support for fourteen individual memory photographs.
+- Automatically preserve each photograph's original aspect ratio.
+- Customizable photograph positions, rotations, captions, and activation distances.
+- Separate centerpiece photographs displayed on both sides of a freestanding wall.
+
+### 🎮 First-Person Navigation
+- Explore the museum using WASD keyboard controls.
+- Mouse-based camera movement.
+- Alternative drag-to-look controls for browsers where pointer lock is unavailable.
+- Escape key to pause the experience.
+- Collision detection to prevent walking through walls and closed doors.
+
+### 🎵 Birthday Music & Audio Experience
+- Personalized birthday introduction music.
+- Background music during the cinematic presentation.
+- Automatic music transitions during the experience.
+- Looping background soundtrack.
+- Audio controls for managing the music experience.
+
+### 🎬 Cinematic Birthday Finale
+- Interactive final viewing area featuring a red velvet bench.
+- Press Space to activate the cinematic experience.
+- Camera smoothly settles onto the bench.
+- Animated curtain-opening sequence.
+- Personalized slideshow presentation begins after the curtain opens.
+- Movement controls allow visitors to leave and reset the slideshow.
+
+### 💡 Interactive Environment
+- Proximity-based interactions.
+- Animated doors powered by GSAP.
+- Smooth lighting transitions.
+- Dynamic picture lighting.
+- Procedural marble textures and generated reflection environment.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React | Application structure and UI |
+| Vite | Development environment and build tool |
+| Three.js | 3D rendering |
+| React Three Fiber | React-based 3D scene development |
+| Drei | 3D helpers and utilities |
+| Rapier | Physics and collision detection |
+| GSAP | Animations and transitions |
+| JavaScript | Application logic |
+| HTML5 / CSS3 | Styling and interface |
+
+---
+
+## 🏗️ Project Architecture
+
+```text
+Our-Memory-Museum/
+│
+├── public/
+│   └── memories/
+│       ├── photos/
+│       │   ├── 1.jpeg
+│       │   ├── 2.jpeg
+│       │   ├── ...
+│       │   └── 14.jpeg
+│       │
+│       └── audio/
+│           ├── happy-birthday-intro.mp3
+│           └── final.mp3
+│
+├── src/
+│   ├── data/
+│   │   └── memories.js
+│   │
+│   ├── proximity.js
+│   └── ...
+│
+├── package.json
+└── README.md
+```
+
+*Note: The structure above highlights the main project files and assets. Other source files and components are omitted for readability.*
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js
+- npm
+- Git
+- A modern desktop browser with WebGL support
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/SandunWick/virtual-gallery.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd virtual-gallery
+```
+
+### 3. Install Dependencies
+
+```bash
 npm install
+```
+
+### 4. Start the Development Server
+
+```bash
 npm run dev
 ```
 
-Open the local address printed by Vite. Use a desktop browser with WebGL. Click **Enter the museum**, then use **WASD** and the mouse. **Esc** pauses. Where pointer lock is unavailable (including some embedded browsers), hold the mouse button and drag to look. WASD still moves. Mouse-look and drag-to-look both use 70% of the original sensitivity.
+Open the local URL displayed in your terminal by Vite.
 
-```sh
+### 5. Build for Production
+
+```bash
 npm run build
+```
+
+### 6. Preview the Production Build
+
+```bash
 npm run preview
 ```
 
-## Personalize
+---
 
-Edit `src/data/memories.js`. Replace `public/memories/photos/1.jpeg` through `14.jpeg`, or change the image paths. Configure titles, descriptions, positions, rotations and activation distances in the same file. Each frame follows its photo's original aspect ratio without cropping or stretching. Wall photos fit within 2.25 metres wide and 2.65 metres tall; centerpieces can be up to 2.5 metres wide. A thin matte-black inner border separates each photograph from the gold frame. Captions and picture lights follow the frame dimensions.
+## 🎨 Personalization Guide
 
-Approach the final screen and press **Space**. The camera settles onto the red velvet bench, then the curtain pauses briefly before opening. The slideshow starts after the curtain clears the screen. Press a movement key to stand and walk. Walking out of range resets the silent slideshow for the next viewing. The curtain stays open until you reload the page.
+One of the main purposes of this project is to make the experience customizable for different birthday celebrations.
 
-## Layout and interactions
+### 1. Customize Memories
 
-The entrance plays `public/memories/audio/happy-birthday-intro.mp3` once. If autoplay is blocked, select **Play birthday music** or click an open part of the entrance scene. The ribbon cut stops the birthday song and starts `public/memories/audio/final.mp3`, which loops at 35% volume through the film. Both tracks follow the entrance sound control.
+Edit:
 
-The entrance is at Z=0. Eight memories line the first corridor, alternating walls at an even 4.5m interval along the walkway. A freestanding wall at Z=-44.5 holds a separate gold-framed centerpiece on each face and leaves walkable passages on both sides. The second doors are at Z=-48.5, four more memories follow at the same 4.5m interval, and the film is at Z=-75.25. The architectural shell is 8m wide, 5m high and 84.5m long, including the entrance and rear allowance. `galleryLayout` in the media data file drives the walls, floor, trim, ceiling fixtures, colliders, doors and navigation boundaries. Player eye height is 1.65m.
+```text
+src/data/memories.js
+```
 
-`src/proximity.js` implements a shared distance registry with hysteresis. Doors use GSAP; light intensities damp smoothly each frame. Rapier supplies fixed architectural colliders and a kinematic player; a swept axis check keeps the camera outside the central wall and closed doors. The corridor bounds prevent leaving the floor. Materials, a procedural marble map, a generated reflection environment, capped DPR and a single shadow-casting spotlight keep rendering bounded.
+You can configure:
 
-## Sample assets
+- Photograph paths.
+- Memory titles.
+- Descriptions and captions.
+- Photograph positions.
+- Frame rotations.
+- Activation distances.
 
-The gallery ships with fourteen starter photographs from [Unsplash](https://unsplash.com/license) in `public/memories/photos/`. The rear screen uses the short flower clip from [MDN's CC0 video samples](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4), with a matching Unsplash poster. Replace these local files with personal photos and a video to personalize the gallery.
+### 2. Replace Photographs
 
-Fonts: Cormorant Garamond and Manrope from Google Fonts (SIL Open Font License). All runtime assets are served locally; the experience does not require external 3D models or a third-party asset server.
+Replace the starter photographs inside:
 
-## Verification
+```text
+public/memories/photos/
+```
 
-Production compilation and browser rendering were checked. The embedded preview rejected native pointer lock; the drag-to-look fallback was verified visually. Full walkthrough, native pointer lock, audio with a personal film, and RTX 3050 frame rate still need a manual check in a desktop browser.
+The project supports fourteen memory photographs by default.
 
-The rear centerpiece uses `14.jpeg`. Its position and 180-degree rotation are configured as `centerpiece-back` in the media data file.
+You can also update the image paths in the memory configuration.
+
+Photographs automatically maintain their original aspect ratios without cropping or stretching.
+
+### 3. Customize Birthday Music
+
+Replace the audio files inside:
+
+```text
+public/memories/audio/
+```
+
+| File | Purpose |
+|---|---|
+| `happy-birthday-intro.mp3` | Entrance birthday music |
+| `final.mp3` | Background music during the cinematic finale |
+
+### 4. Customize the Gallery
+
+The gallery layout is controlled through the `galleryLayout` configuration in the media data file.
+
+You can customize the arrangement and positioning of the gallery architecture, including walls, floors, ceiling fixtures, decorative elements, doors, and navigation boundaries.
+
+---
+
+## 🎮 Controls & Navigation
+
+| Control | Action |
+|---|---|
+| W | Move forward |
+| A | Move left |
+| S | Move backward |
+| D | Move right |
+| Mouse | Look around |
+| Mouse Click + Drag | Alternative camera movement |
+| ESC | Pause the experience |
+| SPACE | Activate the final cinematic presentation |
+
+**Important:** This experience is designed primarily for desktop browsers. Mobile devices are not currently supported.
+
+---
+
+## 🎞️ Experience Flow
+
+1. **Birthday Entrance** – Enter the museum with a personalized birthday introduction.
+2. **Memory Exploration** – Walk through the gallery and explore the framed photographs.
+3. **Gallery Discovery** – Discover additional memories and centerpiece photographs.
+4. **Final Viewing Area** – Approach the red velvet bench and activate the cinematic finale.
+5. **Birthday Slideshow** – Watch the personalized slideshow after the curtains open.
+
+---
+
+## 🖼️ Assets & Credits
+
+### Photography
+The project includes fourteen starter photographs sourced from [Unsplash](https://unsplash.com/license).
+
+These can be replaced with personal photographs to create a customized birthday experience.
+
+### Video
+The rear-screen video uses the flower video sample from MDN's CC0 video collection:
+
+[MDN CC0 Video Samples](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4)
+
+### Fonts
+- Cormorant Garamond
+- Manrope
+
+Both fonts are distributed under the SIL Open Font License.
+
+### 3D Environment
+The museum architecture and environment are generated programmatically. No external 3D models or third-party 3D asset servers are required.
+
+---
+
+## 🔍 Technical Implementation
+
+Some of the important technical implementations include:
+
+- **Procedural Architecture:** Generates the museum environment using code instead of pre-built 3D models.
+- **Physics and Collision Detection:** Uses Rapier with fixed architectural colliders and a kinematic player controller.
+- **Proximity System:** Implements a shared distance registry with hysteresis to manage interactive elements.
+- **Animation System:** Uses GSAP for door animations and smooth transitions.
+- **Rendering Optimization:** Uses capped device pixel ratio, controlled shadow rendering, and optimized lighting.
+- **Responsive Image Frames:** Calculates frame dimensions based on the original aspect ratios of photographs.
+
+---
+
+## 🧪 Testing & Verification
+
+- Production build compilation verified.
+- Browser rendering checked.
+- Drag-to-look fallback visually verified in an embedded browser environment.
+- Native pointer lock, complete desktop walkthrough, personalized audio playback, and hardware-specific performance require additional manual verification.
+
+---
+
+## 👨‍💻 Developer
+
+**Sandun Wickramanayake**
+
+Information Technology Undergraduate  
+General Sir John Kotelawala Defence University (KDU)
+
+- GitHub: [@SandunWick](https://github.com/SandunWick)
+- Portfolio: Add your portfolio URL here
+- LinkedIn: Add your LinkedIn URL here
+
+---
+
+## 📄 License
+
+This project is available for personal and educational purposes. Please contact the repository owner before redistributing or using the project commercially.
+
+---
+
+**Made with ❤️ to turn special memories into an unforgettable birthday experience.**
