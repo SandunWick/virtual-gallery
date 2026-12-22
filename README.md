@@ -30,9 +30,9 @@ The entrance is at Z=0. Eight memories line the first corridor, alternating wall
 
 `src/proximity.js` implements a shared distance registry with hysteresis. Doors use GSAP; light intensities damp smoothly each frame. Rapier supplies fixed architectural colliders and a kinematic player; a swept axis check keeps the camera outside the central wall and closed doors. The corridor bounds prevent leaving the floor. Materials, a procedural marble map, a generated reflection environment, capped DPR and a single shadow-casting spotlight keep rendering bounded.
 
-## Placeholder assets
+## Sample assets
 
-The gallery uses the fourteen supplied JPEG photographs in `public/memories/photos/`.
+The gallery ships with fourteen starter photographs from [Unsplash](https://unsplash.com/license) in `public/memories/photos/`. The rear screen uses the short flower clip from [MDN's CC0 video samples](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4), with a matching Unsplash poster. Replace these local files with personal photos and a video to personalize the gallery.
 
 Fonts: Cormorant Garamond and Manrope from Google Fonts (SIL Open Font License). All runtime assets are served locally; the experience does not require external 3D models or a third-party asset server.
 
