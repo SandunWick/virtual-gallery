@@ -292,8 +292,8 @@ Information Technology Undergraduate
 General Sir John Kotelawala Defence University (KDU)
 
 - GitHub: [@SandunWick](https://github.com/SandunWick)
-- Portfolio: Add your portfolio URL here
-- LinkedIn: Add your LinkedIn URL here
+- Portfolio: 
+- LinkedIn: 
 
 ---
 
